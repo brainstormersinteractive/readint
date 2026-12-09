@@ -5,6 +5,11 @@
       "storyId": "clockmakers-attic",
       "version": 1,
       "storyUrl": "stories/clockmakers-attic/v1/story.json"
+    },
+    {
+      "storyId": "achchige-parana-lida",
+      "version": 1,
+      "storyUrl": "stories/achchige-parana-lida/v1/story.json"
     }
   ]
 }
