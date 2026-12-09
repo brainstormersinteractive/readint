@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "storyId": "clockmakers-attic",
+  "version": 1,
+  "title": "The Clockmaker's Attic",
+  "blurb": "Your great-aunt left you a house full of clocks. One of them is counting down.",
+  "author": "Story Team",
+  "format": "puzzle",
+  "genres": [
+    "mystery",
+    "fantasy"
+  ],
+  "lengthMinutes": 8,
+  "ageRating": "all",
+  "contentWarnings": [],
+  "startScene": "s1",
+  "assets": {},
+  "variables": {
+    "lantern": false,
+    "brassKey": false,
+    "curiosity": 0
+  },
+  "items": {
+    "lantern": {
+      "name": "Oil lantern",
+      "icon": "🏮"
+    },
+    "brassKey": {
+      "name": "Brass key",
+      "icon": "🔑"
+    }
+  },
+  "scenes": {
+    "s1": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your great-aunt Mira has left you her narrow old house on Clocktower Lane."
+        },
+        {
+          "type": "text",
+          "text": "The moment you step inside, you hear it: a steady ticking from somewhere above. Every clock downstairs is stopped at 11:58."
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "label": "Climb the attic stairs",
+              "goto": "s2"
+            },
+            {
+              "label": "Look around the kitchen first",
+              "goto": "s3",
+              "add": {
+                "curiosity": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s3": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The kitchen smells of oil and brass polish. An old lantern sits on the table beside a note in Mira's looping handwriting."
+        },
+        {
+          "type": "text",
+          "text": "\"I came to this town the spring the clocktower first sang: 1886. Everything I love is locked behind that year.\""
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "label": "Take the lantern and go upstairs",
+              "goto": "s2",
+              "set": {
+                "lantern": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the top of the stairs, the attic door is held shut by a heavy padlock with four number dials."
+        },
+        {
+          "type": "text",
+          "text": "A small brass plaque reads: \"Set the year the tower first sang.\""
+        },
+        {
+          "type": "keypad",
+          "answer": "1886",
+          "hint": "Mira left notes all over the house. Have you checked the kitchen?",
+          "onSuccess": {
+            "goto": "s4"
+          },
+          "onSkip": {
+            "goto": "s4"
+          }
+        },
+        {
+          "type": "choice",
+          "if": {
+            "var": "lantern",
+            "op": "==",
+            "value": false
+          },
+          "options": [
+            {
+              "label": "Go back down to the kitchen",
+              "goto": "s3",
+              "add": {
+                "curiosity": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s4": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The padlock clicks open and the door swings inward."
+        },
+        {
+          "type": "text",
+          "if": {
+            "var": "lantern",
+            "op": "==",
+            "value": true
+          },
+          "text": "Your lantern light spills across hundreds of clocks on shelves and beams. Near the window stands a workbench with a leather notebook."
+        },
+        {
+          "type": "text",
+          "if": {
+            "var": "lantern",
+            "op": "==",
+            "value": false
+          },
+          "text": "It is far too dark to see. Hundreds of tiny ticks surround you, and one deep, slow tock comes from the far end of the room."
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "label": "Follow the loudest ticking",
+              "goto": "s5"
+            },
+            {
+              "label": "Read the notebook on the workbench",
+              "goto": "s6",
+              "add": {
+                "curiosity": 1
+              },
+              "if": {
+                "var": "lantern",
+                "op": "==",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "s6": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The notebook is full of sketches of gears. On the last page, Mira has written a riddle above a locked drawer."
+        },
+        {
+          "type": "textAnswer",
+          "prompt": "I have hands but cannot clap, a face but cannot smile. What am I?",
+          "answers": [
+            "clock",
+            "a clock"
+          ],
+          "hint": "Look around you. You are surrounded by them.",
+          "onSuccess": {
+            "goto": "s7",
+            "set": {
+              "brassKey": true
+            }
+          },
+          "onSkip": {
+            "goto": "s5"
+          }
+        }
+      ]
+    },
+    "s7": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The drawer slides open with a soft chime. Inside lies a brass key shaped like a tiny clock hand."
+        },
+        {
+          "type": "text",
+          "text": "As you pick it up, the deep tock at the end of the room grows faster."
+        },
+        {
+          "type": "choice",
+          "options": [
+            {
+              "label": "Follow the ticking",
+              "goto": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "s5": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the far end of the attic stands a towering grandfather clock. Its pendulum swings wildly and the minute hand jerks toward midnight."
+        },
+        {
+          "type": "text",
+          "text": "You feel the floor tremble. Whatever happens at midnight, it will happen soon."
+        },
+        {
+          "type": "choice",
+          "timer": 10,
+          "onTimeout": {
+            "goto": "s11"
+          },
+          "options": [
+            {
+              "label": "Grab the pendulum and stop it",
+              "goto": "s8"
+            },
+            {
+              "label": "Wind the clock with the brass key",
+              "goto": "s9",
+              "if": {
+                "var": "brassKey",
+                "op": "==",
+                "value": true
+              }
+            },
+            {
+              "label": "Run for the stairs",
+              "goto": "s10"
+            }
+          ]
+        }
+      ]
+    },
+    "s8": {
+      "ending": {
+        "id": "frozen",
+        "title": "Frozen at 11:58",
+        "kind": "bad"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The pendulum stops in your hands. So does every other sound in the house."
+        },
+        {
+          "type": "text",
+          "text": "Outside, a bird hangs still in mid-air. Time has stopped, and you have stopped with it."
+        }
+      ]
+    },
+    "s9": {
+      "ending": {
+        "id": "keeper",
+        "title": "The New Clockkeeper",
+        "kind": "good"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The key slides into the clock face and turns by itself. The hands sweep backwards, and every clock in the attic sighs into a calm, steady rhythm."
+        },
+        {
+          "type": "text",
+          "text": "A warm voice whispers, \"Thank you, keeper.\" The house is yours now, and so is its time."
+        },
+        {
+          "type": "text",
+          "if": {
+            "var": "curiosity",
+            "op": ">=",
+            "value": 2
+          },
+          "text": "Inside the clock's case you find a letter addressed to you, in Mira's handwriting. It begins: \"I knew you would be curious enough.\""
+        }
+      ]
+    },
+    "s10": {
+      "ending": {
+        "id": "escaped",
+        "title": "Safe, For Now",
+        "kind": "good"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You race down the stairs and out onto Clocktower Lane just as midnight strikes."
+        },
+        {
+          "type": "text",
+          "text": "The house goes quiet behind you. But when you check your watch, it reads 11:58, and it isn't moving."
+        }
+      ]
+    },
+    "s11": {
+      "ending": {
+        "id": "midnight",
+        "title": "Midnight",
+        "kind": "bad"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You hesitate a moment too long. The great clock strikes twelve, and the chime shakes dust from every beam."
+        },
+        {
+          "type": "text",
+          "text": "When the echo fades, the attic door is gone. Only the ticking remains."
+        }
+      ]
+    }
+  }
+}
